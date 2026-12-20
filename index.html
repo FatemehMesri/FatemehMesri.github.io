@@ -575,40 +575,43 @@
     <!-- Project 1 -->
     <div class="card">
 
-      <h3>2D Ising Model: Monte Carlo Simulation & Finite-Size Scaling</h3>
+      <h3>2D Ising model</h3>
 
       <p>
-        A computational physics project investigating critical phenomena
-        and phase transitions in the two-dimensional Ising model using
-        Monte Carlo simulations and finite-size scaling analysis.
+        An investigation of phase behaviour and phase transitions for the two dimensional Ising model using Metropolis Monte Carlo methods and finite size scaling.
       </p>
 
-      <h4>Key Contributions</h4>
-
-      <ul>
-        <li>Implemented Metropolis Monte Carlo simulations.</li>
-        <li>Analyzed magnetization, susceptibility, and specific heat.</li>
-        <li>Investigated finite-size effects for L = 8, 12, 16, 24, 32.</li>
-        <li>Extracted critical exponents using finite-size scaling.</li>
-        <li>Compared numerical results with Onsager's exact predictions.</li>
-      </ul>
+      <h4>Work undertaken</h4>
 
       <p>
-        <strong>Key Result:</strong>
-        γ/ν = 1.752 ± 0.039 (Onsager: 1.75)
+        Monte Carlo methods were used to implement a ‘checker-board’ algorithm with periodic boundary conditions on a 2D square lattice. Simulations were performed for lattices of size L=8, 12, 16, 24 and 32. Various physical quantities – energy, magnetisation, susceptibility and specific heat – together with the Binder cumulant were computed. Finite size scaling was then used to determine critical exponents and compare with the analytically determined values by Onsager. Approaching the critical temperature, simulations were initialised both with ordered and disordered states to explore system equilibration behaviour. Autocorrelation times were analysed using both Fast Fourier Transform techniques and Sokal’s self-consistent windowing method. Block analysis was also used to assess statistical errors.
+      </p>
+
+      <h4>Important finding</h4>
+
+      <p style="text-align: center; font-size: 1.1rem;">
+        γ/ν = 1.752 ± 0.039
       </p>
 
       <p>
-        <strong>Technologies:</strong>
-        Python, NumPy, Matplotlib, Monte Carlo Methods,
-        Statistical Mechanics
+        This is in good agreement with the exact result of 1.75 determined by Onsager.
       </p>
 
-      <a class="project-link"
-       href="https://github.com/FatemehMesri/ising-2d-monte-carlo-simulation"
-         target="_blank" rel="noopener noreferrer">
-        View Project on GitHub
-      </a>
+      <h4>Considerations</h4>
+
+      <p>
+        As mentioned above, equilibration was analysed for three temperatures close to the critical temperature. Note that equilibration was not assessed for all temperatures covered in the simulations. Both finite size and autocorrelation effects should also be recognised when analysing the data.
+      </p>
+
+      <h4>Tools & Techniques</h4>
+
+      <p>
+        Python, NumPy, Matplotlib, Jupyter, pytest, Monte Carlo, Statistical Physics and Finite Size Scaling. Autocorrelation Analysis was also used.
+      </p>
+
+      <p>
+        Code: <a href="https://github.com/FatemehMesri/ising-2d-monte-carlo-simulation" target="_blank" rel="noopener noreferrer">https://github.com/FatemehMesri/ising-2d-monte-carlo-simulation</a>
+      </p>
 
     </div>
 
