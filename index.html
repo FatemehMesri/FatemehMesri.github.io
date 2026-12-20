@@ -654,244 +654,124 @@ activity, and how neurons fire.
   View Project on GitHub
 </a>
     </div>
-  <!-- ========================================== -->
+
+<!-- ========================================== -->
 <!-- Project: Pyragas Time-Delayed Feedback -->
 <!-- ========================================== -->
+
 <div class="card" style="margin-top: 30px;">
+
     <h3>Pyragas Time-Delayed Feedback Control of the FitzHugh–Nagumo Neuron</h3>
 
     <h4>Overview</h4>
     <p>
-        Pyragas time-delayed control is used to stabilise an otherwise unstable equilibrium of the FitzHugh–Nagumo neuron. Both analytical and numerical methods are employed to explore how various control parameters affect the dynamics and stability of this neuronal model.
+        This project investigates Pyragas time-delayed feedback control in the
+        FitzHugh–Nagumo (FHN) neuronal model by combining linear stability
+        theory with time-domain simulations and spectral methods. It examines
+        how feedback gain and time delay influence equilibrium stability and
+        Hopf bifurcation boundaries, while exploring how initial conditions
+        and basin geometry determine the system's long-term dynamical states.
     </p>
 
-    <h4>What was done</h4>
+    <h4>What Was Done</h4>
     <p>
-        A Pyragas time-delayed control scheme was formulated for the FitzHugh–Nagumo neuron. Linear stability analyses were conducted and expressions found for both the Hopf frequencies and critical time-delays. Regions of time-delays that allow for stabilisation were then determined as a function of both the control parameter (gain) and time-delay.
-    </p>
-
-    <h4>Results</h4>
-    <p>
-        Characteristic roots were calculated and compared to the Analytical Stability Analysis.
-    </p>
-    <p>
-        Solutions were also obtained using a Runge-Kutta method and verified using SciPy’s DOP853 method-of-steps approach. Furthermore, the long-term dynamics were analysed, and the impact of different initial conditions on both the convergence properties and continued oscillatory behaviour were explored.
-    </p>
-    <p>
-        For K=0.65, a region of stabilising time-delays was determined:
-    </p>
-    <p style="text-align: center; font-size: 1.1rem;">
-        4.53 &lt; τ &lt; 7.57
-    </p>
-    <p>
-        Interestingly, however, numerical results indicate that oscillations can continue to exist – even when a fixed point is linearly stable – depending on the initial disturbance. For instance, both a stable fixed point and a stable limit cycle may exist for τ=6. As such, whilst linear stability provides information regarding the local dynamics, it does not ensure that a given system will converge to a fixed point.
-    </p>
-    <p>
-        As mentioned above, the theoretically-determined critical time-delays were confirmed using spectral collocation. Time domain solutions were also confirmed using the SciPy DOP853 method.
-    </p>
-
-    <h4>Notes</h4>
-    <p>
-        Linear interpolation is used to compute the delayed variable within the numerical scheme. For this reason, the numerical solutions only achieve second order accuracy – rather than the fourth order accuracy associated with the Runge-Kutta (RK4) method. This has been recognised and considered when analysing the numerical data.
-    </p>
-
-    <h4>Areas of Interest</h4>
-    <p>
-        Nonlinear dynamics; Neuroscience; Delay Differential Equations; Stability; Bifurcations.
-    </p>
-
-    <h4>Tools</h4>
-    <p>
-        Python, NumPy, SciPy, Matplotlib; Runge-Kutta; DOP853; Chebyshev pseudo-spectral; Linear stability analysis; Numerical Bifurcation Analysis.
+        A non-invasive Pyragas time-delayed feedback controller was formulated
+        for the FHN model. Linear stability analysis was performed to derive
+        the Hopf frequencies and critical time-delay boundaries as functions
+        of the feedback gain.
     </p>
 
     <p>
-        Code: <a href="https://github.com/FatemehMesri/pyragas-fhn-time-delay-control" target="_blank" rel="noopener noreferrer">https://github.com/FatemehMesri/pyragas-fhn-time-delay-control</a>
+        To provide independent numerical checks, the spectral stability
+        predictions were examined using Chebyshev pseudo-spectral
+        collocation. Time-domain trajectories for both controlled and
+        uncontrolled regimes were also cross-checked against an independent
+        SciPy <code>DOP853</code> method-of-steps implementation.
     </p>
 
-    <!-- Sub-projects Timeline Table -->
-<h4 style="margin-top: 25px; border-bottom: 1px solid #444; padding-bottom: 5px;">Project Timeline & Phases</h4>
-    <div style="overflow-x: auto; margin-top: 15px; margin-bottom: 30px;">
-        <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.85em; table-layout: auto;">
-            <thead>
-                <tr style="border-bottom: 2px solid #3498db; color: #ecf0f1;">
-                    <th style="padding: 8px; width: 8%;">Phase</th>
-                    <th style="padding: 8px; width: 45%;">Sub-project Description</th>
-                    <th style="padding: 8px; width: 15%;">Start Date</th>
-                    <th style="padding: 8px; width: 15%;">End Date</th>
-                    <th style="padding: 8px; width: 17%;">Status</th>
-                </tr>
-            </thead>
-            <tbody>
-                <!-- Phase 1 -->
-                <tr style="border-bottom: 1px solid #444;">
-                    <td style="padding: 8px; vertical-align: top;">1</td>
-                    <td style="padding: 8px; vertical-align: top; word-wrap: break-word;">Mathematical Modeling and Non-invasiveness Proof</td>
-                    <td style="padding: 8px; vertical-align: top;">Aug 2024</td>
-                    <td style="padding: 8px; vertical-align: top;">Sep 2024</td>
-                    <td style="padding: 8px; vertical-align: top; color: #2ecc71;">Completed</td>
-                </tr>
-                
-                <!-- Phase 2 -->
-                <tr style="border-bottom: 1px solid #444;">
-                    <td style="padding: 8px; vertical-align: top;">2</td>
-                    <td style="padding: 8px; vertical-align: top; word-wrap: break-word;">Linear Stability Analysis and Characteristic Equation Derivation</td>
-                    <td style="padding: 8px; vertical-align: top;">Oct 2024</td>
-                    <td style="padding: 8px; vertical-align: top;">Dec 2024</td>
-                    <td style="padding: 8px; vertical-align: top; color: #2ecc71;">Completed</td>
-                </tr>
-                
-                <!-- Phase 3 -->
-                <tr style="border-bottom: 1px solid #444;">
-                    <td style="padding: 8px; vertical-align: top;">3</td>
-                    <td style="padding: 8px; vertical-align: top; word-wrap: break-word;">Deriving Hopf Locus and Stable Delay Band Boundaries</td>
-                    <td style="padding: 8px; vertical-align: top;">Jan 2025</td>
-                    <td style="padding: 8px; vertical-align: top;">Mar 2025</td>
-                    <td style="padding: 8px; vertical-align: top; color: #2ecc71;">Completed</td>
-                </tr>
-                
-                <!-- Phase 4 -->
-                <tr style="border-bottom: 1px solid #444;">
-                    <td style="padding: 8px; vertical-align: top;">4</td>
-                    <td style="padding: 8px; vertical-align: top; word-wrap: break-word;">Numerical Validation (RK4, DOP853, and Chebyshev Collocation)</td>
-                    <td style="padding: 8px; vertical-align: top;">Apr 2025</td>
-                    <td style="padding: 8px; vertical-align: top;">May 2025</td>
-                    <td style="padding: 8px; vertical-align: top; color: #2ecc71;">Completed</td>
-                </tr>
-                
-                <!-- Phase 5 -->
-                <tr style="border-bottom: 1px solid #444;">
-                    <td style="padding: 8px; vertical-align: top;">5</td>
-                    <td style="padding: 8px; vertical-align: top; word-wrap: break-word;">Case Studies (Delay Below and Inside the Stable Band)</td>
-                    <td style="padding: 8px; vertical-align: top;">Jun 2025</td>
-                    <td style="padding: 8px; vertical-align: top;">Aug 2025</td>
-                    <td style="padding: 8px; vertical-align: top; color: #2ecc71;">Completed</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-    <!-- Visualizations Section -->
-    <h4 style="margin-top: 25px; border-bottom: 1px solid #444; padding-bottom: 5px;">Key Visualizations</h4>
-    
-    <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 15px; justify-content: center;">
-        
-        <!-- Figure 1: Hopf Boundaries -->
-        <div style="flex: 1; min-width: 300px; text-align: center;">
-            <img src="assets/hopf_boundaries.png" alt="Hopf Bifurcation Boundaries" style="max-width: 100%; border-radius: 8px; border: 1px solid #444;">
-            <p style="font-size: 0.85em; color: #bdc3c7; margin-top: 8px;">
-                <strong>Fig 1:</strong> Hopf Bifurcation Boundaries in (K, τ) Space.
-            </p>
-        </div>
-        
-        <!-- Figure 2: Controlled vs Uncontrolled -->
-        <div style="flex: 1; min-width: 300px; text-align: center;">
-            <img src="assets/controlled_vs_uncontrolled.png" alt="Controlled vs Uncontrolled Trajectories" style="max-width: 100%; border-radius: 8px; border: 1px solid #444;">
-            <p style="font-size: 0.85em; color: #bdc3c7; margin-top: 8px;">
-                <strong>Fig 2:</strong> Comparison of uncontrolled and controlled (K=0.65, τ=2) membrane potential and phase trajectory.
-            </p>
-        </div>
+    <h4>Results and Validation</h4>
+    <p>
+        For a feedback gain of K = 0.65, analytical stability analysis
+        identifies the following stabilising time-delay interval:
+    </p>
 
+    <p style="text-align: center; font-size: 1.15rem; margin: 20px 0;">
+        4.53 &lt; &tau; &lt; 7.57
+    </p>
+
+    <p>
+        Chebyshev pseudo-spectral collocation independently supports these
+        stability boundaries by tracking the leading eigenvalues of the
+        linearised delay system as the time delay varies.
+    </p>
+
+    <p>
+        Time-domain comparisons with the uncontrolled FHN baseline show
+        that the case K = 0.65, &tau; = 2, which lies outside the stabilising
+        interval, does not suppress sustained oscillations.
+    </p>
+
+    <p>
+        At &tau; = 6, within the linearly stabilising interval, a stable
+        equilibrium and a stable limit cycle coexist. This demonstrates
+        that local linear stability alone does not determine the system's
+        asymptotic state: the long-term outcome also depends on the initial
+        condition and its basin of attraction.
+    </p>
+
+    <h4>Numerical Methods and Accuracy</h4>
+    <p>
+        The primary time-domain solver integrates the delay differential
+        equations using a fourth-order Runge–Kutta (RK4) scheme. Delayed
+        state values are retrieved from a history buffer using linear
+        interpolation.
+    </p>
+
+    <p>
+        Although RK4 is nominally a fourth-order integrator, linear
+        interpolation of the delayed state limits the global convergence
+        order of the complete numerical scheme to approximately second
+        order. This behaviour was examined through a step-size refinement
+        study.
+    </p>
+
+    <p>
+        Time-domain trajectories were independently cross-checked using
+        SciPy's <code>DOP853</code> method-of-steps implementation, while
+        Chebyshev pseudo-spectral collocation was used to validate the
+        spectral stability predictions.
+    </p>
+
+    <h4>Topics</h4>
+    <p>
+        Nonlinear Dynamics; Computational Neuroscience; Delay Differential
+        Equations; Stability Analysis; Hopf Bifurcations; Numerical Methods;
+        Dynamical Systems; Multistability.
+    </p>
+
+    <h4>Software and Techniques</h4>
+    <p>
+        Python; NumPy; SciPy; Matplotlib; Runge–Kutta (RK4);
+        DOP853 Method of Steps; Chebyshev Pseudo-Spectral Collocation;
+        Linear Stability Analysis; Hopf Bifurcation Analysis;
+        Numerical Convergence Analysis.
+    </p>
+
+    <div style="margin-top: 20px;">
+        <a class="project-link"
+           href="https://github.com/FatemehMesri/pyragas-fhn-time-delay-control"
+           target="_blank"
+           rel="noopener noreferrer">
+            View Project and Source Code on GitHub
+        </a>
     </div>
 
-    <div style="text-align: center; margin-top: 20px;">
-        <!-- Figure 3: Phase Portrait -->
-        <img src="assets/phase_portrait.png" alt="FitzHugh-Nagumo Phase Portrait" style="max-width: 100%; max-width: 700px; border-radius: 8px; border: 1px solid #444;">
-        <p style="font-size: 0.85em; color: #bdc3c7; margin-top: 8px;">
-            <strong>Fig 3:</strong> Phase portrait of the uncontrolled FHN system with vector field and nullclines.
-        </p>
-    </div>
-
-    <!-- Tables Section -->
-    <h4 style="margin-top: 30px; border-bottom: 1px solid #444; padding-bottom: 5px;">Numerical Results & Tables</h4>
-    
-    <!-- Table 1 -->
-    <p style="margin-top: 15px; font-weight: bold;">Table 1. Hopf frequencies and stable-delay band edges at selected gains.</p>
-    <div style="overflow-x: auto; margin-top: 10px; margin-bottom: 30px;">
-        <table style="width: 100%; border-collapse: collapse; text-align: center; font-size: 0.9em;">
-            <thead>
-                <tr style="border-bottom: 2px solid #3498db; color: #ecf0f1; background-color: rgba(52, 152, 219, 0.1);">
-                    <th style="padding: 10px;">Gain (K)</th>
-                    <th style="padding: 10px;">ω₋</th>
-                    <th style="padding: 10px;">τ₁ (Lower Edge)</th>
-                    <th style="padding: 10px;">ω₊</th>
-                    <th style="padding: 10px;">τ₂ (Upper Edge)</th>
-                    <th style="padding: 10px;">Band Width (τ₂ - τ₁)</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr style="border-bottom: 1px solid #444;">
-                    <td style="padding: 10px;">0.20</td><td style="padding: 10px;">0.1858</td><td style="padding: 10px;">8.98</td><td style="padding: 10px;">0.3718</td><td style="padding: 10px;">11.01</td><td style="padding: 10px;">2.02</td>
-                </tr>
-                <tr style="border-bottom: 1px solid #444;">
-                    <td style="padding: 10px;">0.30</td><td style="padding: 10px;">0.1590</td><td style="padding: 10px;">7.24</td><td style="padding: 10px;">0.4668</td><td style="padding: 10px;">9.89</td><td style="padding: 10px;">2.64</td>
-                </tr>
-                <tr style="border-bottom: 1px solid #444;">
-                    <td style="padding: 10px;">0.65</td><td style="padding: 10px;">0.1308</td><td style="padding: 10px;">4.53</td><td style="padding: 10px;">0.6875</td><td style="padding: 10px;">7.57</td><td style="padding: 10px;">3.05</td>
-                </tr>
-                <tr style="border-bottom: 1px solid #444;">
-                    <td style="padding: 10px;">1.00</td><td style="padding: 10px;">0.1215</td><td style="padding: 10px;">3.33</td><td style="padding: 10px;">0.8494</td><td style="padding: 10px;">6.39</td><td style="padding: 10px;">3.06</td>
-                </tr>
-                <tr style="border-bottom: 1px solid #444;">
-                    <td style="padding: 10px;">1.50</td><td style="padding: 10px;">0.1155</td><td style="padding: 10px;">2.43</td><td style="padding: 10px;">1.0369</td><td style="padding: 10px;">5.39</td><td style="padding: 10px;">2.96</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-
-    <!-- Table 2 -->
-    <p style="margin-top: 15px; font-weight: bold;">Table 2. Asymptotic limit-cycle properties of the free and the controlled neuron.</p>
-    <div style="overflow-x: auto; margin-top: 10px; margin-bottom: 30px;">
-        <table style="width: 100%; border-collapse: collapse; text-align: center; font-size: 0.9em;">
-            <thead>
-                <tr style="border-bottom: 2px solid #3498db; color: #ecf0f1; background-color: rgba(52, 152, 219, 0.1);">
-                    <th style="padding: 10px;">Quantity</th>
-                    <th style="padding: 10px;">Free (K = 0)</th>
-                    <th style="padding: 10px;">Controlled (K = 0.65, τ = 2)</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr style="border-bottom: 1px solid #444;"><td style="padding: 10px;">Period T</td><td style="padding: 10px;">39.47</td><td style="padding: 10px;">49.59</td></tr>
-                <tr style="border-bottom: 1px solid #444;"><td style="padding: 10px;">v maximum</td><td style="padding: 10px;">1.852</td><td style="padding: 10px;">1.613</td></tr>
-                <tr style="border-bottom: 1px solid #444;"><td style="padding: 10px;">v minimum</td><td style="padding: 10px;">−1.970</td><td style="padding: 10px;">−1.836</td></tr>
-                <tr style="border-bottom: 1px solid #444;"><td style="padding: 10px;">v amplitude</td><td style="padding: 10px;">3.822</td><td style="padding: 10px;">3.449</td></tr>
-            </tbody>
-        </table>
-    </div>
-
-    <!-- Table 3 -->
-    <p style="margin-top: 15px; font-weight: bold;">Table 3. Predicted spectral abscissa and simulated long-time behavior.</p>
-    <div style="overflow-x: auto; margin-top: 10px; margin-bottom: 30px;">
-        <table style="width: 100%; border-collapse: collapse; text-align: center; font-size: 0.9em;">
-            <thead>
-                <tr style="border-bottom: 2px solid #3498db; color: #ecf0f1; background-color: rgba(52, 152, 219, 0.1);">
-                    <th style="padding: 10px;">τ</th>
-                    <th style="padding: 10px;">Largest Re λ (Im λ)</th>
-                    <th style="padding: 10px;">Start 0.36 from equilibrium</th>
-                    <th style="padding: 10px;">Start at (1, 1)</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr style="border-bottom: 1px solid #444;">
-                    <td style="padding: 10px;">2</td><td style="padding: 10px;">+0.0412 (±0.1602)</td><td style="padding: 10px;">oscillation</td><td style="padding: 10px;">oscillation</td>
-                </tr>
-                <tr style="border-bottom: 1px solid #444;">
-                    <td style="padding: 10px;">6</td><td style="padding: 10px;">−0.0128 (±0.1175)</td><td style="padding: 10px;">converges</td><td style="padding: 10px;">oscillation, T = 69.39</td>
-                </tr>
-                <tr style="border-bottom: 1px solid #444;">
-                    <td style="padding: 10px;">8</td><td style="padding: 10px;">+0.0056 (±0.6558)</td><td style="padding: 10px;">oscillation</td><td style="padding: 10px;">oscillation</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-
-    <!-- Project Link -->
-    <a class="project-link" href="https://github.com/FatemehMesri/pyragas-fhn-time-delay-control" target="_blank" rel="noopener noreferrer">
-        View Project on GitHub
-    </a>
 </div>
+
 <!-- ========================================== -->
 <!-- End of Project -->
 <!-- ========================================== -->
+
       </div>
 </section>
 <section class="section" id="future-projects">
