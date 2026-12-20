@@ -658,18 +658,55 @@ activity, and how neurons fire.
 <!-- Project: Pyragas Time-Delayed Feedback -->
 <!-- ========================================== -->
 <div class="card" style="margin-top: 30px;">
-    <h3>Pyragas Time-Delayed Feedback in the FitzHugh–Nagumo Neuron: Linear Stability, Hopf Boundaries and Numerical Validation</h3>
-    
+    <h3>Pyragas Time-Delayed Feedback Control of the FitzHugh–Nagumo Neuron</h3>
+
+    <h4>Overview</h4>
     <p>
-        <strong>Project Overview:</strong> Pyragas time delayed feedback control is used to stabilise an unstable fixed point for a FitzHugh-Nagumo (FHN) neuron system. Analytical expressions for linear stability and Hopf bifurcation are obtained. These analytical results are subsequently analysed numerically using both time-stepping (RK4 and DOP853) and Chebyshev pseudo-spectral collocation techniques.
+        Pyragas time-delayed control is used to stabilise an otherwise unstable equilibrium of the FitzHugh–Nagumo neuron. Both analytical and numerical methods are employed to explore how various control parameters affect the dynamics and stability of this neuronal model.
+    </p>
+
+    <h4>What was done</h4>
+    <p>
+        A Pyragas time-delayed control scheme was formulated for the FitzHugh–Nagumo neuron. Linear stability analyses were conducted and expressions found for both the Hopf frequencies and critical time-delays. Regions of time-delays that allow for stabilisation were then determined as a function of both the control parameter (gain) and time-delay.
+    </p>
+
+    <h4>Results</h4>
+    <p>
+        Characteristic roots were calculated and compared to the Analytical Stability Analysis.
+    </p>
+    <p>
+        Solutions were also obtained using a Runge-Kutta method and verified using SciPy’s DOP853 method-of-steps approach. Furthermore, the long-term dynamics were analysed, and the impact of different initial conditions on both the convergence properties and continued oscillatory behaviour were explored.
+    </p>
+    <p>
+        For K=0.65, a region of stabilising time-delays was determined:
+    </p>
+    <p style="text-align: center; font-size: 1.1rem;">
+        4.53 &lt; τ &lt; 7.57
+    </p>
+    <p>
+        Interestingly, however, numerical results indicate that oscillations can continue to exist – even when a fixed point is linearly stable – depending on the initial disturbance. For instance, both a stable fixed point and a stable limit cycle may exist for τ=6. As such, whilst linear stability provides information regarding the local dynamics, it does not ensure that a given system will converge to a fixed point.
+    </p>
+    <p>
+        As mentioned above, the theoretically-determined critical time-delays were confirmed using spectral collocation. Time domain solutions were also confirmed using the SciPy DOP853 method.
+    </p>
+
+    <h4>Notes</h4>
+    <p>
+        Linear interpolation is used to compute the delayed variable within the numerical scheme. For this reason, the numerical solutions only achieve second order accuracy – rather than the fourth order accuracy associated with the Runge-Kutta (RK4) method. This has been recognised and considered when analysing the numerical data.
+    </p>
+
+    <h4>Areas of Interest</h4>
+    <p>
+        Nonlinear dynamics; Neuroscience; Delay Differential Equations; Stability; Bifurcations.
+    </p>
+
+    <h4>Tools</h4>
+    <p>
+        Python, NumPy, SciPy, Matplotlib; Runge-Kutta; DOP853; Chebyshev pseudo-spectral; Linear stability analysis; Numerical Bifurcation Analysis.
     </p>
 
     <p>
-        <strong>Research Areas:</strong> Computational Biophysics, Nonlinear Dynamics, Neural Networks.
-    </p>
-
-    <p>
-        <strong>Technologies:</strong> Python, NumPy, SciPy, Matplotlib.
+        Code: <a href="https://github.com/FatemehMesri/pyragas-fhn-time-delay-control" target="_blank" rel="noopener noreferrer">https://github.com/FatemehMesri/pyragas-fhn-time-delay-control</a>
     </p>
 
     <!-- Sub-projects Timeline Table -->
@@ -848,7 +885,7 @@ activity, and how neurons fire.
     </div>
 
     <!-- Project Link -->
-    <a class="project-link" href="https://github.com/FatemehMesri" target="_blank" rel="noopener noreferrer">
+    <a class="project-link" href="https://github.com/FatemehMesri/pyragas-fhn-time-delay-control" target="_blank" rel="noopener noreferrer">
         View Project on GitHub
     </a>
 </div>
