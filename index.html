@@ -578,30 +578,38 @@
       <h3>2D Ising Model: Monte Carlo Simulation & Finite-Size Scaling</h3>
 
       <p>
-        A computational physics project investigating critical phenomena
-        and phase transitions in the two-dimensional Ising model using
-        Monte Carlo simulations and finite-size scaling analysis.
+        A reproducible computational study of the ferromagnetic two-dimensional
+        Ising model on a square lattice, investigating thermodynamic behaviour
+        and finite-size signatures of the phase transition using Metropolis
+        Monte Carlo simulations.
       </p>
 
-      <h4>Key Contributions</h4>
+      <h4>Methods & Analysis</h4>
 
       <ul>
-        <li>Implemented Metropolis Monte Carlo simulations.</li>
-        <li>Analyzed magnetization, susceptibility, and specific heat.</li>
-        <li>Investigated finite-size effects for L = 8, 12, 16, 24, 32.</li>
-        <li>Extracted critical exponents using finite-size scaling.</li>
-        <li>Compared numerical results with Onsager's exact predictions.</li>
+        <li>Implemented checkerboard Metropolis updates with periodic boundary conditions for five lattice sizes: L = 8, 12, 16, 24, 32.</li>
+        <li>Calculated energy, magnetization, susceptibility, specific heat, and the Binder cumulant across a temperature scan around the critical region.</li>
+        <li>Applied finite-size scaling to estimate critical exponents and compare numerical results with Onsager's exact predictions.</li>
+        <li>Examined equilibration near the critical temperature using independent ordered and random initial states and block-wise comparisons of energy and absolute magnetization.</li>
+        <li>Estimated autocorrelation times using an FFT-based method and Sokal's self-consistent window; used block analysis for statistical error estimation.</li>
       </ul>
 
       <p>
         <strong>Key Result:</strong>
-        γ/ν = 1.752 ± 0.039 (Onsager: 1.75)
+        γ/ν = 1.752 ± 0.039 (Onsager exact value: 1.75)
+      </p>
+
+      <p>
+        <strong>Scope:</strong>
+        Equilibration diagnostics focus on three temperatures around the critical
+        temperature; they do not establish equilibration across the full
+        production temperature grid.
       </p>
 
       <p>
         <strong>Technologies:</strong>
-        Python, NumPy, Matplotlib, Monte Carlo Methods,
-        Statistical Mechanics
+        Python, NumPy, Matplotlib, Jupyter Notebook, pytest,
+        Monte Carlo Methods, Statistical Mechanics
       </p>
 
       <a class="project-link"
