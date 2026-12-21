@@ -245,3 +245,19 @@ li {
     padding: 16px;
   }
 }
+/* Academic CV typography */
+body {
+    font-family: 'Book Antiqua',
+                 'Palatino Linotype',
+                 Palatino,
+                 Georgia,
+                 serif;
+}
+
+h1, .section-title {
+    font-family: Cambria,
+                 'Book Antiqua',
+                 'Palatino Linotype',
+                 Georgia,
+                 serif;
+}
